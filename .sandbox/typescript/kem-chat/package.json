@@ -1,0 +1,17 @@
+{
+  "name": "kem-chat",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test",
+    "dev": "vite"
+  },
+  "type": "module",
+  "dependencies": {
+    "@noble/curves": "^2.4.0",
+    "@noble/post-quantum": "^0.7.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.1"
+  },
+  "private": true
+}

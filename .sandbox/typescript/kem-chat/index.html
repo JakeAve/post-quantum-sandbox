@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KEM chat</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <h1>KEM chat</h1>
+    <label>
+      Key exchange
+      <select id="mode">
+        <option value="x25519">X25519 (classical)</option>
+        <option value="ml-kem-768">ML-KEM-768 (post-quantum)</option>
+        <option value="hybrid">Hybrid: ML-KEM-768 + X25519 (X-Wing)</option>
+        <option value="hybrid-fs">Hybrid + forward secrecy</option>
+        <option value="hybrid-ratchet">Hybrid + KEM ratchet</option>
+      </select>
+    </label>
+    <p id="explain"></p>
+    <p><button id="step"></button> <button id="reset" type="button">Start over</button></p>
+
+    <main>
+      <section data-who="Alice">
+        <h2>Alice</h2>
+        <dl></dl>
+        <ul aria-live="polite"></ul>
+        <form>
+          <input aria-label="Message from Alice" placeholder="Message Bob" required disabled />
+          <button disabled>Send</button>
+        </form>
+      </section>
+      <section data-who="Bob">
+        <h2>Bob</h2>
+        <dl></dl>
+        <ul aria-live="polite"></ul>
+        <form>
+          <input aria-label="Message from Bob" placeholder="Message Alice" required disabled />
+          <button disabled>Send</button>
+        </form>
+      </section>
+    </main>
+
+    <h2>The wire (everything an eavesdropper can record)</h2>
+    <ol id="wire"></ol>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+:root {
+  color-scheme: light dark;
+  --font: system-ui, sans-serif;
+  --mono: ui-monospace, monospace;
+  --text-small: 0.85rem;
+  --space: 1rem;
+  --line: 0.0625rem solid GrayText;
+  --radius: 0.5rem;
+  --width: 60rem;
+  --panel-min: 18rem;
+}
+body { font-family: var(--font); max-width: var(--width); margin: auto; padding: var(--space); }
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--panel-min), 1fr)); gap: var(--space); }
+section { border: var(--line); border-radius: var(--radius); padding: var(--space); }
+dd, #wire { font-family: var(--mono); font-size: var(--text-small); overflow-wrap: anywhere; }
+dd { margin: 0 0 var(--space); }
+form { display: flex; gap: var(--space); }
+input { flex: 1; min-width: 0; }
