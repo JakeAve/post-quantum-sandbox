@@ -1,8 +1,8 @@
 # kem-chat
 
 Alice and Bob agree on a key with X25519, ML-KEM-768 or the hybrid (X-Wing), then chat over AES-256-GCM.
-A fourth mode adds forward secrecy to the hybrid: the key pair is deleted after use and each message gets its own key from an HKDF chain.
-A fifth adds a KEM ratchet: each change of direction mixes a fresh hybrid secret into a root key, so a thief who copied the state is locked out again.
+A fourth mode adds a single ratchet to the hybrid for forward secrecy: the key pair is deleted after use and each message gets its own key from an HKDF chain.
+A fifth makes it a double ratchet by adding a KEM ratchet: each change of direction mixes a fresh hybrid secret into a root key, so a thief who copied the state is locked out again.
 
 ```bash
 npm install
